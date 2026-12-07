@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Postulaciones | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Cabecera Principal Logo, Título  -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación-->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html">Carreras</a></li>
+            <li><a href="empresas.html">Empresas</a></li>
+            <li><a href="vacantes.html">Vacantes</a></li>
+            <li><a href="candidatos.html">Candidatos</a></li>
+            <li><a href="postulaciones.html" class="activo">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal del Módulo: Postulaciones -->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2>Gestión de Postulaciones</h2>
+            </div>
+            <div>
+                <a href="postulacion-crear.html" class="btn btn-primario">+ Nueva Postulación</a>
+            </div>
+        </section>
+
+        <!-- Sección de Filtros par busqueda de datos -->
+        <section class="panel" aria-labelledby="titulo-filtros">
+            <h3 id="titulo-filtros" class="panel-titulo">Filtrar Postulaciones</h3>
+            <form action="postulaciones.html" method="get" class="filtros-grid">
+                <div class="grupo-campo">
+                    <label for="filtro-candidato">Por Candidato</label>
+                    <select id="filtro-candidato" name="candidato_id">
+                        <option value="">-- Todos los candidatos --</option>
+                        <option value="1">Carlos Andrés Mera López (Estudiante)</option>
+                        <option value="2">María Belén Castro Vera (Graduada)</option>
+                        <option value="3">Luis Fernando Paredes Ruiz (Graduado)</option>
+                        <option value="4">Andrea Sofía Zambrano Ortiz (Estudiante)</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-vacante">Por Vacante</label>
+                    <select id="filtro-vacante" name="vacante_id">
+                        <option value="">-- Todas las vacantes --</option>
+                        <option value="101">Desarrollador Web Junior - TechGuayas S.A.</option>
+                        <option value="102">Analista de Base de Datos - Banco del Pacífico</option>
+                        <option value="103">Soporte Técnico TI - Corporación El Rosado</option>
+                        <option value="104">Diseñador UI/UX - InnovaSoft Ecuador</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-estado">Por Estado</label>
+                    <select id="filtro-estado" name="estado">
+                        <option value="">-- Todos los estados --</option>
+                        <option value="en_revision">En revisión</option>
+                        <option value="aceptada">Aceptada</option>
+                        <option value="rechazada">Rechazada</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <button type="submit" class="btn btn-primario">Aplicar Filtros</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla CRUD de Postulaciones para leer, editar, eliminar -->
+        <section class="panel" aria-labelledby="titulo-listado">
+            <h3 id="titulo-listado" class="panel-titulo">Listado de Postulaciones Registradas</h3>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-crud">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Candidato</th>
+                            <th>Vacante / Empresa</th>
+                            <th>Fecha</th>
+                            <th>Mensaje</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#POST-001</strong></td>
+                            <td>
+                                Carlos Andrés Mera López<br>
+                                <small class="ayuda-campo">Estudiante &bull; Ing. de Software</small>
+                            </td>
+                            <td>
+                                Desarrollador Web Junior<br>
+                                <small class="ayuda-campo">TechGuayas S.A.</small>
+                            </td>
+                            <td>2026-11-18</td>
+                            <td>Cuento con experiencia en proyectos académicos con HTML, CSS y PHP.</td>
+                            <td><span class="badge badge-revision">En revisión</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="postulacion-crear.html?id=POST-001&amp;candidato=1&amp;vacante=101&amp;fecha=2026-11-18&amp;estado=en_revision&amp;mensaje=Cuento+con+experiencia+en+proyectos+acad%C3%A9micos+con+HTML%2C+CSS+y+PHP." class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#POST-002</strong></td>
+                            <td>
+                                María Belén Castro Vera<br>
+                                <small class="ayuda-campo">Graduada &bull; Ing. de Software</small>
+                            </td>
+                            <td>
+                                Analista de Base de Datos<br>
+                                <small class="ayuda-campo">Banco del Pacífico</small>
+                            </td>
+                            <td>2026-11-19</td>
+                            <td>Graduada con dominio en Oracle PL/SQL, MySQL y modelado relacional.</td>
+                            <td><span class="badge badge-aceptada">Aceptada</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="postulacion-crear.html?id=POST-002&amp;candidato=2&amp;vacante=102&amp;fecha=2026-11-19&amp;estado=aceptada&amp;mensaje=Graduada+con+dominio+en+Oracle+PL%2FSQL%2C+MySQL+y+modelado+relacional." class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#POST-003</strong></td>
+                            <td>
+                                Luis Fernando Paredes Ruiz<br>
+                                <small class="ayuda-campo">Graduado &bull; Ing. en Sistemas</small>
+                            </td>
+                            <td>
+                                Soporte Técnico TI<br>
+                                <small class="ayuda-campo">Corporación El Rosado</small>
+                            </td>
+                            <td>2026-11-20</td>
+                            <td>Disponibilidad inmediata y experiencia en redes y mantenimiento.</td>
+                            <td><span class="badge badge-rechazada">Rechazada</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="postulacion-crear.html?id=POST-003&amp;candidato=3&amp;vacante=103&amp;fecha=2026-11-20&amp;estado=rechazada&amp;mensaje=Disponibilidad+inmediata+y+experiencia+en+redes+y+mantenimiento." class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#POST-004</strong></td>
+                            <td>
+                                Andrea Sofía Zambrano Ortiz<br>
+                                <small class="ayuda-campo">Estudiante &bull; Ing. de Software</small>
+                            </td>
+                            <td>
+                                Diseñador UI/UX<br>
+                                <small class="ayuda-campo">InnovaSoft Ecuador</small>
+                            </td>
+                            <td>2026-11-21</td>
+                            <td>Adjunto portafolio de prototipos en Figma y diseño web responsivo.</td>
+                            <td><span class="badge badge-revision">En revisión</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="postulacion-crear.html?id=POST-004&amp;candidato=4&amp;vacante=104&amp;fecha=2026-11-21&amp;estado=en_revision&amp;mensaje=Adjunto+portafolio+de+prototipos+en+Figma+y+dise%C3%B1o+web+responsivo." class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#POST-005</strong></td>
+                            <td>
+                                Carlos Andrés Mera López<br>
+                                <small class="ayuda-campo">Estudiante &bull; Ing. de Software</small>
+                            </td>
+                            <td>
+                                Diseñador UI/UX<br>
+                                <small class="ayuda-campo">InnovaSoft Ecuador</small>
+                            </td>
+                            <td>2026-11-22</td>
+                            <td>Interesado en aportar en maquetación front-end y pruebas de usabilidad.</td>
+                            <td><span class="badge badge-aceptada">Aceptada</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="postulacion-crear.html?id=POST-005&amp;candidato=1&amp;vacante=104&amp;fecha=2026-11-22&amp;estado=aceptada&amp;mensaje=Interesado+en+aportar+en+maquetaci%C3%B3n+front-end+y+pruebas+de+usabilidad." class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- modal de confirmación para eliminar 1 postulación -->
+    <div id="modal-eliminar" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-eliminar">
+        <div class="modal-caja">
+            <h3 id="titulo-modal-eliminar">Confirmar Eliminación</h3>
+            <p>¿Está seguro de que desea eliminar esta postulación? Esta acción no se puede deshacer.</p>
+            <div class="modal-acciones">
+                <a href="#" class="btn btn-peligro">Sí, eliminar</a>
+                <a href="#" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4: Candidatos | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <!-- Cabecera Principal (Logo circular + Título y descripción, sin botones) -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Principal (Ubicado debajo de la cabecera) -->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html">Carreras</a></li>
+            <li><a href="empresas.html">Empresas</a></li>
+            <li><a href="vacantes.html">Vacantes</a></li>
+            <li><a href="candidatos.html" class="activo">Candidatos</a></li>
+            <li><a href="postulaciones.html">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal del Módulo 4: Candidatos -->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2>Gestión de Candidatos</h2>
+            </div>
+            <div>
+                <a href="candidatos-crear.html" class="btn btn-primario">+ Registrar Candidato</a>
+            </div>
+        </section>
+        <!-- Búsqueda y Filtros (Leer / Buscar) -->
+        <section class="panel" aria-labelledby="titulo-filtros-candidatos">
+            <h3 id="titulo-filtros-candidatos" class="panel-titulo">Buscar y Filtrar Candidatos</h3>
+            <form action="candidatos.html" method="get" class="filtros-grid">
+                <div class="grupo-campo">
+                    <label for="buscar-candidato">Nombres o Cédula</label>
+                    <input type="text" id="buscar-candidato" name="busqueda" placeholder="Ej. Carlos Mera o 0923456789">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-tipo">Tipo de Candidato</label>
+                    <select id="filtro-tipo" name="tipo">
+                        <option value="">-- Todos --</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="graduado">Graduado</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-carrera">Carrera Asociada</label>
+                    <select id="filtro-carrera" name="carrera_id">
+                        <option value="">-- Todas las carreras --</option>
+                        <option value="1">Ingeniería de Software</option>
+                        <option value="2">Ingeniería en Sistemas</option>
+                        <option value="3">Diseño Gráfico</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <button type="submit" class="btn btn-primario">Buscar / Filtrar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla CRUD de Candidatos -->
+        <section class="panel" aria-labelledby="titulo-listado-candidatos">
+            <h3 id="titulo-listado-candidatos" class="panel-titulo">Listado de Candidatos Registrados</h3>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-crud">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombres y Cédula</th>
+                            <th>Contacto</th>
+                            <th>Tipo</th>
+                            <th>Carrera</th>
+                            <th>Hoja de Vida</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#CAND-001</strong></td>
+                            <td>
+                                Carlos Andrés Mera López<br>
+                                <small class="ayuda-campo">Cédula: 0928451234</small>
+                            </td>
+                            <td>
+                                carlos.mera@ug.edu.ec<br>
+                                <small class="ayuda-campo">0991122334</small>
+                            </td>
+                            <td>Estudiante</td>
+                            <td>Ingeniería de Software</td>
+                            <td><small class="ayuda-campo">HTML, CSS, JS, Git &bull; CV_Carlos_Mera.pdf</small></td>
+                            <td><span class="badge badge-aceptada">Activo</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="candidatos-editar.html" class="btn btn-primario btn-sm">Editar Perfil /
+                                        HV</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#CAND-002</strong></td>
+                            <td>
+                                María Belén Castro Vera<br>
+                                <small class="ayuda-campo">Cédula: 0934567890</small>
+                            </td>
+                            <td>
+                                mb.castro@gmail.com<br>
+                                <small class="ayuda-campo">0987654321</small>
+                            </td>
+                            <td>Graduado</td>
+                            <td>Ingeniería de Software</td>
+                            <td><small class="ayuda-campo">SQL, MySQL, Análisis de Datos &bull;
+                                    CV_Maria_Castro.pdf</small></td>
+                            <td><span class="badge badge-aceptada">Activo</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="candidatos-editar.html" class="btn btn-primario btn-sm">Editar Perfil /
+                                        HV</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#CAND-003</strong></td>
+                            <td>
+                                Andrea Sofía Zambrano Ortiz<br>
+                                <small class="ayuda-campo">Cédula: 0941122334</small>
+                            </td>
+                            <td>
+                                andrea.zambrano@ug.edu.ec<br>
+                                <small class="ayuda-campo">0998877665</small>
+                            </td>
+                            <td>Estudiante</td>
+                            <td>Diseño Gráfico</td>
+                            <td><small class="ayuda-campo">UI/UX, Figma, Prototipado &bull;
+                                    CV_Andrea_Zambrano.pdf</small></td>
+                            <td><span class="badge badge-revision">Inactivo</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="candidatos-editar.html" class="btn btn-primario btn-sm">Editar Perfil /
+                                        HV</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ventana emergente de confirmación para eliminar/desactivar candidato -->
+    <div id="modal-eliminar" class="modal-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="titulo-modal-eliminar">
+        <div class="modal-caja">
+            <h3 id="titulo-modal-eliminar">Confirmar Desactivación o Eliminación</h3>
+            <p>¿Está seguro de que desea eliminar o desactivar este candidato? Esta acción quedará preparada para la
+                lógica CRUD del segundo parcial.</p>
+            <div class="modal-acciones">
+                <a href="#" class="btn btn-peligro">Sí, confirmar</a>
+                <a href="#" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página institucional -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web
+            (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+</body>
+</html>

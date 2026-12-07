@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Vacantes | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Cabecera Principal (Logo circular + Título y descripción, sin botones) -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Principal (Ubicado debajo de la cabecera) -->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html">Carreras</a></li>
+            <li><a href="empresas.html">Empresas</a></li>
+            <li><a href="vacantes.html" class="activo">Vacantes</a></li>
+            <li><a href="candidatos.html">Candidatos</a></li>
+            <li><a href="postulaciones.html">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal del Módulo 3: Vacantes -->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2>Gestión de Vacantes</h2>
+                <p>Publicación, consulta, filtrado, edición y cierre de ofertas laborales por empresa y carrera.</p>
+            </div>
+            <div>
+                <a href="vacante-crear.html" class="btn btn-primario">+ Nueva Vacante</a>
+            </div>
+        </section>
+
+        <!-- Sección de Filtros -->
+        <section class="panel" aria-labelledby="titulo-filtros">
+            <h3 id="titulo-filtros" class="panel-titulo">Filtrar Vacantes</h3>
+            <form action="vacantes.html" method="get" class="filtros-grid">
+                <div class="grupo-campo">
+                    <label for="filtro-titulo">Buscar por Título</label>
+                    <input type="text" id="filtro-titulo" name="titulo" placeholder="Ej: Desarrollador, Analista...">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-empresa">Por Empresa</label>
+                    <select id="filtro-empresa" name="empresa_id">
+                        <option value="">-- Todas las empresas --</option>
+                        <option value="1">TechGuayas S.A.</option>
+                        <option value="2">Banco del Pacífico</option>
+                        <option value="3">Corporación El Rosado</option>
+                        <option value="4">InnovaSoft Ecuador</option>
+                        <option value="5">Telconet S.A.</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-carrera">Por Carrera</label>
+                    <select id="filtro-carrera" name="carrera_id">
+                        <option value="">-- Todas las carreras --</option>
+                        <option value="1">Ingeniería de Software</option>
+                        <option value="2">Ingeniería en Sistemas</option>
+                        <option value="3">Ingeniería en Tecnologías de la Información</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-modalidad">Por Modalidad</label>
+                    <select id="filtro-modalidad" name="modalidad">
+                        <option value="">-- Todas las modalidades --</option>
+                        <option value="presencial">Presencial</option>
+                        <option value="hibrida">Híbrida</option>
+                        <option value="remota">Remota</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-estado">Por Estado</label>
+                    <select id="filtro-estado" name="estado">
+                        <option value="">-- Todos los estados --</option>
+                        <option value="abierta">Abierta</option>
+                        <option value="cerrada">Cerrada</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <button type="submit" class="btn btn-primario">Aplicar Filtros</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla CRUD de Vacantes -->
+        <section class="panel" aria-labelledby="titulo-listado">
+            <h3 id="titulo-listado" class="panel-titulo">Listado de Vacantes Registradas</h3>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-crud">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vacante y Requisitos</th>
+                            <th>Empresa / Carrera</th>
+                            <th>Modalidad / Salario</th>
+                            <th>Fecha Límite</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#VAC-101</strong></td>
+                            <td>
+                                <strong>Desarrollador Web Junior</strong><br>
+                                <small class="ayuda-campo">Desarrollo de interfaces y módulos web. Req: HTML5, CSS3, JavaScript.</small>
+                            </td>
+                            <td>
+                                TechGuayas S.A.<br>
+                                <small class="ayuda-campo">Ingeniería de Software</small>
+                            </td>
+                            <td>
+                                Presencial<br>
+                                <small class="ayuda-campo">$900.00 / mes</small>
+                            </td>
+                            <td>2026-12-15</td>
+                            <td><span class="badge badge-aceptada">Abierta</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacante-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-cerrar" class="btn btn-secundario btn-sm">Cerrar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#VAC-102</strong></td>
+                            <td>
+                                <strong>Analista de Base de Datos</strong><br>
+                                <small class="ayuda-campo">Administración y consultas relacionales. Req: Oracle PL/SQL y MySQL.</small>
+                            </td>
+                            <td>
+                                Banco del Pacífico<br>
+                                <small class="ayuda-campo">Ingeniería de Software</small>
+                            </td>
+                            <td>
+                                Híbrida<br>
+                                <small class="ayuda-campo">$1,100.00 / mes</small>
+                            </td>
+                            <td>2026-12-20</td>
+                            <td><span class="badge badge-aceptada">Abierta</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacante-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-cerrar" class="btn btn-secundario btn-sm">Cerrar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#VAC-103</strong></td>
+                            <td>
+                                <strong>Soporte Técnico TI</strong><br>
+                                <small class="ayuda-campo">Atención a usuarios y mantenimiento. Req: Redes básicas y sistemas operativos.</small>
+                            </td>
+                            <td>
+                                Corporación El Rosado<br>
+                                <small class="ayuda-campo">Ingeniería en Sistemas</small>
+                            </td>
+                            <td>
+                                Presencial<br>
+                                <small class="ayuda-campo">$750.00 / mes</small>
+                            </td>
+                            <td>2026-12-10</td>
+                            <td><span class="badge badge-aceptada">Abierta</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacante-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-cerrar" class="btn btn-secundario btn-sm">Cerrar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#VAC-104</strong></td>
+                            <td>
+                                <strong>Diseñador UI/UX</strong><br>
+                                <small class="ayuda-campo">Prototipado y pruebas de usabilidad. Req: Figma y diseño responsivo.</small>
+                            </td>
+                            <td>
+                                InnovaSoft Ecuador<br>
+                                <small class="ayuda-campo">Ingeniería de Software</small>
+                            </td>
+                            <td>
+                                Remota<br>
+                                <small class="ayuda-campo">$950.00 / mes</small>
+                            </td>
+                            <td>2026-12-28</td>
+                            <td><span class="badge badge-aceptada">Abierta</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacante-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-cerrar" class="btn btn-secundario btn-sm">Cerrar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#VAC-105</strong></td>
+                            <td>
+                                <strong>Asistente de Redes y Seguridad</strong><br>
+                                <small class="ayuda-campo">Monitoreo de infraestructura. Req: Conocimientos en TCP/IP y firewalls.</small>
+                            </td>
+                            <td>
+                                Telconet S.A.<br>
+                                <small class="ayuda-campo">Ingeniería en Sistemas</small>
+                            </td>
+                            <td>
+                                Presencial<br>
+                                <small class="ayuda-campo">$850.00 / mes</small>
+                            </td>
+                            <td>2026-11-15</td>
+                            <td><span class="badge badge-rechazada">Cerrada</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacante-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar" class="btn btn-peligro btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ventana emergente de confirmación para cerrar la vacante -->
+    <div id="modal-cerrar" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-cerrar">
+        <div class="modal-caja">
+            <h3 id="titulo-modal-cerrar">Confirmar Cierre de Vacante</h3>
+            <p>¿Está seguro de que desea cerrar esta vacante? Al cerrarla, los candidatos ya no podrán registrar nuevas postulaciones.</p>
+            <div class="modal-acciones">
+                <a href="#" class="btn btn-primario">Sí, cerrar vacante</a>
+                <a href="#" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventana emergente de confirmación para eliminar la vacante -->
+    <div id="modal-eliminar" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-eliminar">
+        <div class="modal-caja">
+            <h3 id="titulo-modal-eliminar">Confirmar Eliminación</h3>
+            <p>¿Está seguro de que desea eliminar esta vacante? Esta acción no se puede deshacer.</p>
+            <div class="modal-acciones">
+                <a href="#" class="btn btn-peligro">Sí, eliminar</a>
+                <a href="#" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página institucional -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+</body>
+</html>

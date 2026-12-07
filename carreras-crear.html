@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Carrera | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Cabecera Principal -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Principal -->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html" class="activo">Carreras</a></li>
+            <li><a href="empresas.html">Empresas</a></li>
+            <li><a href="vacantes.html">Vacantes</a></li>
+            <li><a href="candidatos.html">Candidatos</a></li>
+            <li><a href="postulaciones.html">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal: Registrar Carrera -->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2>Registrar Nueva Carrera</h2>
+                <p>Complete los datos de la carrera universitaria para habilitarla en vacantes y perfiles de candidatos.</p>
+            </div>
+            <div>
+                <a href="carreras.html" class="btn btn-secundario">&larr; Volver al Listado</a>
+            </div>
+        </section>
+
+        <section class="panel panel-formulario">
+            <h3 class="panel-titulo">Formulario de Registro de Carrera</h3>
+
+            <form id="form-carrera" action="carreras.html" method="get" novalidate>
+                <div class="grupo-campo">
+                    <label for="nombre">Nombre de la Carrera *</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ej. Ingeniería en Software" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="facultad">Facultad *</label>
+                    <select id="facultad" name="facultad" required>
+                        <option value="">-- Seleccione una facultad --</option>
+                        <option value="ciencias-matematicas">Ciencias Matemáticas y Físicas</option>
+                        <option value="ciencias-administrativas">Ciencias Administrativas</option>
+                        <option value="jurisprudencia">Jurisprudencia y Ciencias Sociales</option>
+                        <option value="ingenieria-industrial">Ingeniería Industrial</option>
+                        <option value="ciencias-medicas">Ciencias Médicas</option>
+                        <option value="comunicacion-social">Comunicación Social</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="descripcion">Descripción *</label>
+                    <textarea id="descripcion" name="descripcion" rows="4" maxlength="300" placeholder="Describa el perfil profesional y enfoque académico de la carrera..." required></textarea>
+                    <span class="ayuda-campo">Máximo 300 caracteres.</span>
+                </div>
+
+                <div class="form-acciones">
+                    <button type="submit" class="btn btn-primario">Guardar Carrera</button>
+                    <button type="reset" class="btn btn-secundario">Limpiar</button>
+                    <a href="carreras.html" class="btn btn-secundario">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de página institucional -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+    <script src="js/validar-carreras.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Empresa | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Cabecera Principal -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Principal -->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html">Carreras</a></li>
+            <li><a href="empresas.html" class="activo">Empresas</a></li>
+            <li><a href="vacantes.html">Vacantes</a></li>
+            <li><a href="candidatos.html">Candidatos</a></li>
+            <li><a href="postulaciones.html">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal: Registrar Empresa -->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2>Registrar Nueva Empresa</h2>
+                <p>Complete los datos de la empresa para que pueda publicar vacantes.</p>
+            </div>
+            <div>
+                <a href="empresas.html" class="btn btn-secundario">&larr; Volver al Listado</a>
+            </div>
+        </section>
+
+        <section class="panel panel-formulario">
+            <h3 class="panel-titulo">Formulario de Registro de Empresa</h3>
+
+            <form action="empresas.html" method="get">
+                <div class="grupo-campo">
+                    <label for="nombre">Nombre de la Empresa *</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ej. TechGuayas S.A." required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="ruc">RUC *</label>
+                    <input type="text" id="ruc" name="ruc" maxlength="13" pattern="[0-9]{13}" inputmode="numeric" placeholder="Ej. 0992345678001" required>
+                    <span class="ayuda-campo">13 dígitos numéricos.</span>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="sector">Sector *</label>
+                    <select id="sector" name="sector" required>
+                        <option value="">-- Seleccione un sector --</option>
+                        <option value="tecnología">Tecnología</option>
+                        <option value="banca y finanzas">Banca y Finanzas</option>
+                        <option value="comercio y retail">Comercio y Retail</option>
+                        <option value="telecomunicaciones">Telecomunicaciones</option>
+                        <option value="salud">Salud</option>
+                        <option value="educación">Educación</option>
+                        <option value="manufactura">Manufactura</option>
+                        <option value="servicios">Servicios</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="correo">Correo Electrónico *</label>
+                    <input type="email" id="correo" name="correo" placeholder="Ej. rrhh@empresa.com.ec" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="tel" id="telefono" name="telefono" maxlength="10" pattern="[0-9]{7,10}" placeholder="Ej. 042345678" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="direccion">Dirección *</label>
+                    <input type="text" id="direccion" name="direccion" maxlength="150" placeholder="Ej. Av. Juan Tanca Marengo Km 5, Guayaquil" required>
+                </div>
+
+                <div class="form-acciones">
+                    <button type="submit" class="btn btn-primario">Guardar Empresa</button>
+                    <button type="reset" class="btn btn-secundario">Limpiar</button>
+                    <a href="empresas.html" class="btn btn-secundario">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de página institucional -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="titulo-pagina">Nueva Postulación | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Cabecera Principal Logo circular y Título  -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Principal -->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html">Carreras</a></li>
+            <li><a href="empresas.html">Empresas</a></li>
+            <li><a href="vacantes.html">Vacantes</a></li>
+            <li><a href="candidatos.html">Candidatos</a></li>
+            <li><a href="postulaciones.html" class="activo">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal, para el Crud, Crear / Editar Postulación-->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2 id="titulo-seccion">Registrar Nueva Postulación</h2>
+            </div>
+            <div>
+                <a href="postulaciones.html" class="btn btn-secundario">&larr; Volver al Listado</a>
+            </div>
+        </section>
+
+	<!-- Formulario de Postulación-->
+        <section class="panel panel-formulario">
+            <h3 id="titulo-formulario" class="panel-titulo">Formulario de Postulación</h3>
+
+            <form id="form-postulacion" action="postulaciones.html" method="get" novalidate>
+                <input type="hidden" id="postulacion_id" name="postulacion_id" value="">
+
+                <div class="grupo-campo">
+                    <label for="candidato_id">Candidato:</label>
+                    <select id="candidato_id" name="candidato_id" required>
+                        <option value="">-- Seleccione un candidato --</option>
+                        <option value="1">Carlos Andrés Mera López (Estudiante)</option>
+                        <option value="2">María Belén Castro Vera (Graduada)</option>
+                        <option value="3">Luis Fernando Paredes Ruiz (Graduado)</option>
+                        <option value="4">Andrea Sofía Zambrano Ortiz (Estudiante)</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="vacante_id">Vacante Disponible:</label>
+                    <select id="vacante_id" name="vacante_id" required>
+                        <option value="">-- Seleccione una vacante --</option>
+                        <option value="101">Desarrollador Web Junior - TechGuayas S.A.</option>
+                        <option value="102">Analista de Base de Datos - Banco del Pacífico</option>
+                        <option value="103">Soporte Técnico TI - Corporación El Rosado</option>
+                        <option value="104">Diseñador UI/UX - InnovaSoft Ecuador</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="fecha_postulacion">Fecha de Postulación:</label>
+                    <input type="date" id="fecha_postulacion" name="fecha_postulacion" value="2026-11-23" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="estado">Estado:</label>
+                    <select id="estado" name="estado" required>
+                        <option value="en_revision" selected>En revisión</option>
+                        <option value="aceptada">Aceptada</option>
+                        <option value="rechazada">Rechazada</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="mensaje">Mensaje / Carta de Presentación:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escriba una breve presentación destacando su interés en la vacante..." required></textarea>
+                </div>
+
+                <div class="form-acciones">
+                    <button type="submit" id="btn-guardar" class="btn btn-primario">Guardar Postulación</button>
+                    <button type="reset" class="btn btn-secundario">Limpiar</button>
+                    <a href="postulaciones.html" class="btn btn-secundario">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+
+    <!-- Script para precargar los datos cuando se abre el formulario en modo Editar -->
+    <script src="js/postulacion-form.js"></script>
+    <!-- Script de validaciones del formulario -->
+    <script src="js/validar-postulaciones.js"></script>
+</body>
+</html>

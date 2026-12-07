@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1: Carreras | Bolsa de Empleo Universitaria</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Cabecera Principal -->
+    <header class="encabezado">
+        <div class="encabezado-contenedor">
+            <img src="img/logo.png" alt="Logo Bolsa de Empleo Universitaria" class="marca-logo">
+            <div class="encabezado-texto">
+                <h1>Conectamos estudiantes y graduados con oportunidades laborales</h1>
+                <p>
+                    Plataforma web diseñada para gestionar carreras universitarias, registro de empresas,
+                    publicación de vacantes, perfiles de candidatos y seguimiento completo de postulaciones.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú de Navegación Principal -->
+    <nav class="menu-principal" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carreras.html" class="activo">Carreras</a></li>
+            <li><a href="empresas.html">Empresas</a></li>
+            <li><a href="vacantes.html">Vacantes</a></li>
+            <li><a href="candidatos.html">Candidatos</a></li>
+            <li><a href="postulaciones.html">Postulaciones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal del Módulo 1: Carreras -->
+    <main class="contenedor">
+        <section class="cabecera-modulo">
+            <div>
+                <h2>Gestión de Carreras Universitarias</h2>
+                <p>Creación, consulta, búsqueda, edición y desactivación del catálogo de carreras para vacantes y candidatos.</p>
+            </div>
+            <div>
+                <a href="carreras-crear.html" class="btn btn-primario">+ Registrar Carrera</a>
+            </div>
+        </section>
+
+        <!-- Búsqueda y Filtros (Leer / Buscar) -->
+        <section class="panel" aria-labelledby="titulo-filtros-carreras">
+            <h3 id="titulo-filtros-carreras" class="panel-titulo">Buscar y Filtrar Carreras</h3>
+            <form action="carreras.html" method="get" class="filtros-grid">
+                <div class="grupo-campo">
+                    <label for="buscar-carrera">Nombre de la carrera</label>
+                    <input type="text" id="buscar-carrera" name="busqueda" placeholder="Ej. Ingeniería en Software">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-facultad">Facultad</label>
+                    <select id="filtro-facultad" name="facultad">
+                        <option value="">-- Todas las facultades --</option>
+                        <option value="ciencias-matematicas">Ciencias Matemáticas y Físicas</option>
+                        <option value="ciencias-administrativas">Ciencias Administrativas</option>
+                        <option value="jurisprudencia">Jurisprudencia y Ciencias Sociales</option>
+                        <option value="ingenieria-industrial">Ingeniería Industrial</option>
+                        <option value="ciencias-medicas">Ciencias Médicas</option>
+                        <option value="comunicacion-social">Comunicación Social</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado" name="estado">
+                        <option value="">-- Todos --</option>
+                        <option value="activa">Activa</option>
+                        <option value="inactiva">Inactiva</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <button type="submit" class="btn btn-primario">Buscar / Filtrar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla CRUD de Carreras -->
+        <section class="panel" aria-labelledby="titulo-listado-carreras">
+            <h3 id="titulo-listado-carreras" class="panel-titulo">Listado de Carreras Universitarias</h3>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-crud">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre de la Carrera</th>
+                            <th>Facultad</th>
+                            <th>Descripción</th>
+                            <th>Vinculación</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#CAR-001</strong></td>
+                            <td>
+                                Ingeniería en Software<br>
+                                <small class="ayuda-campo">Grado · 9 semestres</small>
+                            </td>
+                            <td>Ciencias Matemáticas y Físicas</td>
+                            <td><small class="ayuda-campo">Formación en análisis, diseño, desarrollo, pruebas y gestión de sistemas de software.</small></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacantes.html" class="btn btn-secundario btn-sm">Vacantes</a>
+                                    <a href="candidatos.html" class="btn btn-secundario btn-sm">Candidatos</a>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-aceptada">Activa</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="carreras-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar-carrera" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#CAR-002</strong></td>
+                            <td>
+                                Ingeniería en Sistemas de Información<br>
+                                <small class="ayuda-campo">Grado · 9 semestres</small>
+                            </td>
+                            <td>Ciencias Matemáticas y Físicas</td>
+                            <td><small class="ayuda-campo">Integración de infraestructura tecnológica, bases de datos y procesos organizacionales.</small></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacantes.html" class="btn btn-secundario btn-sm">Vacantes</a>
+                                    <a href="candidatos.html" class="btn btn-secundario btn-sm">Candidatos</a>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-aceptada">Activa</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="carreras-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar-carrera" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#CAR-003</strong></td>
+                            <td>
+                                Administración de Empresas<br>
+                                <small class="ayuda-campo">Grado · 8 semestres</small>
+                            </td>
+                            <td>Ciencias Administrativas</td>
+                            <td><small class="ayuda-campo">Gestión estratégica, finanzas, talento humano, mercadotecnia y operaciones empresariales.</small></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacantes.html" class="btn btn-secundario btn-sm">Vacantes</a>
+                                    <a href="candidatos.html" class="btn btn-secundario btn-sm">Candidatos</a>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-aceptada">Activa</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="carreras-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar-carrera" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#CAR-004</strong></td>
+                            <td>
+                                Ingeniería Industrial<br>
+                                <small class="ayuda-campo">Grado · 9 semestres</small>
+                            </td>
+                            <td>Ingeniería Industrial</td>
+                            <td><small class="ayuda-campo">Optimización de procesos productivos, logística, calidad y seguridad industrial.</small></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacantes.html" class="btn btn-secundario btn-sm">Vacantes</a>
+                                    <a href="candidatos.html" class="btn btn-secundario btn-sm">Candidatos</a>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-aceptada">Activa</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="carreras-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar-carrera" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#CAR-005</strong></td>
+                            <td>
+                                Contabilidad y Auditoría<br>
+                                <small class="ayuda-campo">Grado · 8 semestres</small>
+                            </td>
+                            <td>Ciencias Administrativas</td>
+                            <td><small class="ayuda-campo">Información financiera, control interno, tributación y auditoría de gestión.</small></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="vacantes.html" class="btn btn-secundario btn-sm">Vacantes</a>
+                                    <a href="candidatos.html" class="btn btn-secundario btn-sm">Candidatos</a>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-revision">Inactiva</span></td>
+                            <td>
+                                <div class="acciones-tabla">
+                                    <a href="carreras-editar.html" class="btn btn-primario btn-sm">Editar</a>
+                                    <a href="#modal-eliminar-carrera" class="btn btn-peligro btn-sm">Desactivar / Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ventana emergente de confirmación para eliminar/desactivar carrera -->
+    <div id="modal-eliminar-carrera" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-eliminar-carrera">
+        <div class="modal-caja">
+            <h3 id="titulo-modal-eliminar-carrera">Confirmar Desactivación o Eliminación</h3>
+            <p>¿Está seguro de que desea desactivar o eliminar esta carrera? Dejará de estar disponible para asociar nuevas vacantes y candidatos. Esta acción quedará preparada para la lógica CRUD del segundo parcial.</p>
+            <div class="modal-acciones">
+                <a href="#" class="btn btn-peligro">Sí, confirmar</a>
+                <a href="#" class="btn btn-secundario">Cancelar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página institucional -->
+    <footer class="pie-pagina">
+        <p><strong>Bolsa de Empleo Universitaria</strong> &mdash; Proyecto de Desarrollo de Aplicaciones Web (SOF-S-MA-6-3)</p>
+        <p>Grupo G04 &bull; Prototipo Visual HTML5 y CSS3 &bull; Primer Parcial</p>
+    </footer>
+</body>
+</html>
